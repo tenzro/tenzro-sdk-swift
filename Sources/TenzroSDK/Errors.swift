@@ -39,6 +39,7 @@ public enum TenzroError: Error, Sendable {
     case decoding(String)
     case invalidHex(String)
     case invalidDID(String)
+    case invalidArgument(String)
 }
 
 extension TenzroError: LocalizedError {
@@ -52,6 +53,7 @@ extension TenzroError: LocalizedError {
         case .decoding(let s): "decoding error: \(s)"
         case .invalidHex(let s): "invalid hex quantity: \(s)"
         case .invalidDID(let s): "invalid DID: \(s)"
+        case .invalidArgument(let s): "invalid argument: \(s)"
         }
     }
 }

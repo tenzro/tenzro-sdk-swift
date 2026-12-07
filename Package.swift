@@ -3,17 +3,17 @@ import PackageDescription
 
 let package = Package(
     name: "TenzroSDK",
-    // macOS 14+ verified for real (swift test, 9/9 pass) on a real Mac, 7 Nov.
-    // iOS 17+ is compile-verified only (xcodebuild build succeeded; not run on
-    // a device or simulator). visionOS/tvOS/watchOS are deliberately absent:
-    // those platform SDKs were not installed on the verifying Mac and nothing
-    // has been built or tested on them -- add back only with real evidence.
-    platforms: [.iOS(.v17), .macOS(.v14)],
+    // ML-DSA-65 is in CryptoKit from the 26 releases of the Apple platforms.
+    platforms: [.iOS("26.0"), .macOS("26.0"), .visionOS("26.0")],
     products: [
         .library(name: "TenzroSDK", targets: ["TenzroSDK"]),
     ],
+    dependencies: [
+        // CryptoKit's API on every platform (ML-DSA-65 included); on Apple platforms it is CryptoKit.
+        .package(url: "https://github.com/apple/swift-crypto.git", exact: "4.4.0"),
+    ],
     targets: [
-        .target(name: "TenzroSDK"),
+        .target(name: "TenzroSDK", dependencies: [.product(name: "Crypto", package: "swift-crypto")]),
         .testTarget(name: "TenzroSDKTests", dependencies: ["TenzroSDK"]),
     ],
     swiftLanguageModes: [.v6]
